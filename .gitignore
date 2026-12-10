@@ -1,0 +1,22 @@
+# 虚拟环境
+.venv/
+__pycache__/
+*.pyc
+
+# 运行时生成
+state.json
+config.json
+shots/
+
+# 音频：由使用者自备，不入库
+assets/tracks/*
+!assets/tracks/.gitkeep
+!assets/tracks/_map.json
+
+# 素材：游戏截图 / 模板，不入库
+assets/enemies/*/
+assets/operators/*/
+!assets/enemies/.gitkeep
+!assets/operators/.gitkeep
+assets/eggs/*
+!assets/eggs/.gitkeep

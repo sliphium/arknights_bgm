@@ -1,0 +1,4 @@
+# 可选：只有想用「敌人面板 OCR」（按 F7 扫描）时才需要装
+# 安装：.venv\Scripts\python -m pip install -r requirements-ocr.txt
+-r requirements.txt
+rapidocr_onnxruntime>=1.3
