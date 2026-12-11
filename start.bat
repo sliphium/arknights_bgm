@@ -75,6 +75,7 @@ if /i "%~1"=="list" ( "%VPY%" -m app.tools.enemy_list %2 %3 %4 %5 %6 %7 %8 %9 & 
 if /i "%~1"=="match" ( "%VPY%" -m app.tools.match %2 %3 %4 %5 %6 %7 %8 %9 & goto :done )
 if /i "%~1"=="scaffold" ( "%VPY%" -m app.tools.scaffold %2 %3 %4 %5 %6 %7 %8 %9 & goto :done )
 if /i "%~1"=="audio" ( "%VPY%" -m app.tools.make_audio & goto :done )
+if /i "%~1"=="audit" ( "%VPY%" -m app.tools.audit & goto :done )
 if /i "%~1"=="check" ( "%VPY%" -m app.cli check & goto :done )
 if /i "%~1"=="selftest" ( "%VPY%" -m app.tools.selftest & goto :done )
 if /i "%~1"=="debug" ( "%VPY%" -m app.cli run --debug & goto :done )

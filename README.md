@@ -58,6 +58,18 @@ start.bat audio
 - 本项目与鹰角网络 / 塞壬唱片无任何关联
 - 请勿将本工具用于商业用途，也不要把第三方音频打包进任何分发包
 
+### 发布前自检
+
+仓库里有一道自动防线，提交前会拦住音频和截图：
+
+```bat
+git config core.hooksPath .githooks   :: 只需执行一次
+start.bat audit                       :: 随时检查仓库里有没有混进音频/大文件
+```
+
+`.gitignore` 已经全局排除 `*.mp3 *.wav *.ogg *.flac *.m4a *.ncm *.png *.jpg` 等，
+`audit` 会检查 git 已跟踪的文件，输出「通过」就说明推上去的是纯代码。
+
 ---
 
 ## 快速开始

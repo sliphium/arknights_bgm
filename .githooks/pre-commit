@@ -1,0 +1,21 @@
+#!/bin/sh
+# 提交前拦截：音频和游戏截图不允许进仓库。
+# 启用方式（只需一次）：
+#   git config core.hooksPath .githooks
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+bad=$(printf '%s\n' "$staged" | grep -Ei '\.(mp3|wav|ogg|flac|m4a|aac|ncm|mflac)$')
+img=$(printf '%s\n' "$staged" | grep -Ei '\.(png|jpe?g|bmp|webp)$')
+
+if [ -n "$bad" ] || [ -n "$img" ]; then
+  echo ""
+  echo "  [拒绝提交] 暂存区里有音频或图片文件："
+  [ -n "$bad" ] && echo "$bad" | sed 's/^/    /'
+  [ -n "$img" ] && echo "$img" | sed 's/^/    /'
+  echo ""
+  echo "  这些文件不应进入仓库。移除后重试："
+  echo "    git restore --staged <文件>"
+  echo ""
+  exit 1
+fi
+
+exit 0

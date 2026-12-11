@@ -1,4 +1,4 @@
-# 虚拟环境
+# 运行时 / 环境
 .venv/
 __pycache__/
 *.pyc
@@ -8,15 +8,31 @@ state.json
 config.json
 shots/
 
-# 音频：由使用者自备，不入库
+# ---- 音频：一律不入库（使用者自备）----
+*.mp3
+*.wav
+*.ogg
+*.flac
+*.m4a
+*.aac
+*.ncm
+*.mflac
+*.qmc0
+*.qmcflac
 assets/tracks/*
 !assets/tracks/.gitkeep
 !assets/tracks/_map.json
 
-# 素材：游戏截图 / 模板，不入库
+# ---- 游戏截图 / 裁剪模板：不入库 ----
 assets/enemies/*/
 assets/operators/*/
 !assets/enemies/.gitkeep
 !assets/operators/.gitkeep
 assets/eggs/*
 !assets/eggs/.gitkeep
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+!assets/**/.gitkeep
