@@ -38,9 +38,13 @@
 
 ## 环境要求
 
-- Windows 10/11
+- **Windows 10 / 11（目前仅支持 Windows）**
 - **Python 3.10 ~ 3.14**（首次运行 `start.bat` 会自动建虚拟环境并装依赖，约 300MB）
 - 游戏用**窗口化**或**无边框窗口化**；独占全屏截不到图
+
+> 为什么只支持 Windows：窗口枚举、客户区截图、前台判断、全局热键都依赖 Win32 API，
+> 而且明日方舟 PC 客户端本身也只有 Windows 版。
+> macOS / Linux 要支持的话需要重写 `app/capture.py` 和 `app/hotkeys.py`（欢迎 PR）。
 
 ## 快速开始
 

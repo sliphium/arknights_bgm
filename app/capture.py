@@ -12,8 +12,13 @@ import numpy as np
 
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
 
-user32 = ctypes.WinDLL("user32", use_last_error=True)
-kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+# 本文件依赖 Win32 API；非 Windows 平台上导入时给个 None，让上层能友好提示而不是直接崩
+try:
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+except (AttributeError, OSError):
+    user32 = None
+    kernel32 = None
 
 _WNDENUMPROC = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
 

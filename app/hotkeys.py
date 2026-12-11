@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import ctypes
 
-user32 = ctypes.WinDLL("user32", use_last_error=True)
+try:
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+except (AttributeError, OSError):
+    user32 = None
 
 _VK = {
     "F1": 0x70, "F2": 0x71, "F3": 0x72, "F4": 0x73, "F5": 0x74,
@@ -26,6 +29,8 @@ class KeyPoller:
         self._down = {}
 
     def pressed(self, name: str) -> bool:
+        if user32 is None:
+            return False
         vk = _VK.get(name.upper())
         if vk is None:
             return False

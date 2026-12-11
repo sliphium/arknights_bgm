@@ -247,6 +247,13 @@ def cmd_run(cfg: dict, debug: bool = False) -> int:
 
 
 def main(argv=None) -> int:
+    if os.name != "nt":
+        print("抱歉，本项目目前只支持 Windows。")
+        print("原因：窗口枚举、客户区截图、前台判断、全局热键都依赖 Win32 API；")
+        print("而且明日方舟 PC 客户端本身也只有 Windows 版。")
+        print("如需跨平台，需要重写 capture.py / hotkeys.py（欢迎 PR）。")
+        return 2
+
     parser = argparse.ArgumentParser(prog="arknights_bgm")
     sub = parser.add_subparsers(dest="cmd")
     p_run = sub.add_parser("run", help="开始识别")
