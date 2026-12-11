@@ -70,7 +70,7 @@ def cmd_check(cfg: dict) -> int:
         import rapidocr_onnxruntime  # noqa: F401
         print("\nOCR：可用")
     except ImportError:
-        print("\nOCR：不可用（整局模式需要它：pip install rapidocr_onnxruntime）")
+        print("\nOCR：不可用（整局模式需要它：pip install -r requirements.txt）")
 
     for egg in cfg.get("eggs") or []:
         p = resolve(str((egg.get("do") or {}).get("path") or ""))

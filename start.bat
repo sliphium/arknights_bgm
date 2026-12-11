@@ -52,7 +52,7 @@ set "VPY=.venv\Scripts\python.exe"
 rem ==========================================================
 rem  2. dependencies
 rem ==========================================================
-"%VPY%" -c "import cv2, pygame, mss, numpy, mutagen" >nul 2>&1
+"%VPY%" -c "import cv2, pygame, mss, numpy, mutagen, rapidocr_onnxruntime" >nul 2>&1
 if not errorlevel 1 goto :deps_ready
 
 echo [2/2] installing dependencies, first run may take 2-5 minutes ...

@@ -167,7 +167,7 @@ class PanelWatcher(EntityWatcher):
             if not self._warned_missing:
                 self._warned_missing = True
                 print("[提示] 面板扫描需要 rapidocr，请先运行：\n"
-                      "       .venv\\Scripts\\python -m pip install -r requirements-ocr.txt")
+                      "       .venv\\Scripts\\python -m pip install -r requirements.txt")
             return
         joined = " ".join(texts)
         for alias in self.aliases:
@@ -247,7 +247,7 @@ def scan_enemy_panel(frame, cfg: dict, specs: dict):
     try:
         texts = read_texts(crop, cfg, float(panel.get("min_score", 0.6)))
     except ImportError:
-        print("[提示] 需要 OCR 依赖：.venv\\Scripts\\python -m pip install rapidocr_onnxruntime")
+        print("[提示] 需要 OCR 依赖：.venv\\Scripts\\python -m pip install -r requirements.txt")
         return set(), []
     joined = " ".join(t for t, _ in texts)
     hits = set()
