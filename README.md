@@ -114,7 +114,7 @@ start.bat selftest      :: 离线自测（不需要游戏）
   "audio": {
     "volume": 0.8,                    // 0~1
     "fade_ms": 400,                   // 切歌淡入
-    "duck_volume": 0.25,              // 彩蛋音效播放时 BGM 压到多少
+    "duck_volume": 0.25,              // 播放音效时 BGM 压到多少（预留）
     "battle_end_grace_ms": 1500       // 实时模式用：没敌人多久算结束
   },
   "session": {
@@ -146,8 +146,6 @@ start.bat selftest      :: 离线自测（不需要游戏）
       }
     }
   ],
-  "operators": [],                    // 干员，彩蛋用
-  "eggs": [],
   "hotkeys": {
     "panel_scan": "F7",
     "session_stop": "F9",
@@ -197,29 +195,6 @@ start.bat scan shots\某张截图.png --save
 
 改坐标就重跑，**不用进游戏**。归一化坐标就是 `[x0, y0, x1, y1]`（0~1）。
 
-## 彩蛋（可选）
-
-```jsonc
-"eggs": [
-  {
-    "id": "amiya_meets_chimera",
-    "when": {
-      "enemies": ["渎罪奇美拉"],
-      "operators": ["阿米娅"],
-      "match": "any",
-      "track": null
-    },
-    "do": { "type": "sound", "path": "assets/eggs/line.mp3", "duck": true },
-    "cooldown_ms": 0,
-    "once_per_battle": true
-  }
-]
-```
-
-`do.type` 支持 `sound`（音效，duck=true 时压低 BGM）、`pause`（暂停 BGM）、`notify`（只打印）。
-
-干员识别走 `operators` 里的模板匹配（实时模式那套），整局模式目前只接敌人。
-
 ## 常见问题
 
 **按 F7 没声音**
@@ -250,7 +225,6 @@ start.bat scan shots\某张截图.png --save
 - 面板是「本关敌人一览」，不是实时的，所以每局要按一次 F7
 - 结算词靠 OCR，个别字体/特效下可能延迟 1~2 秒
 - 区域按 1920×1080 校准，其它分辨率需要重调
-- 彩蛋里的干员识别还没接到整局模式
 - 只有 Windows 实现（依赖 Win32 API 和 mss）
 
 ## 版权与免责

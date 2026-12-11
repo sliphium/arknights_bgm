@@ -66,11 +66,10 @@ DEFAULTS = {
         # OCR 置信度下限（名字是严格包含匹配，放宽一点没问题）
         "min_score": 0.5,
     },
-    # 敌人 / 干员 实体表，见 README「配置说明」
+    # 敌人 / 干员 实体表，见 README「配置详解」
     "enemies": [],
-    "operators": [],
-    # 彩蛋规则表
-    "eggs": [],
+    # 实验性：彩蛋规则与干员表还没打磨，暂不写入默认配置也不进文档。
+    # 需要时手写 "operators": [...], "eggs": [...] 即可生效（引擎仍然存在）。
     "hotkeys": {
         "panel_scan": "F7",
         "session_stop": "F9",
